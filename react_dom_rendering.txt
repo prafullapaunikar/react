@@ -1,0 +1,26 @@
+Component Tree --- React Element Tree -- If Any Updates --- React Reconccilation (Fiber Reconciler)(This never destroyed, keeps lastr updated copy) --- List of DOM Updates --- React DOM --- Browser Paint the DOM.
+
+- Trigger(Initial render or state updates)
+- Render phase
+  - Component Tree
+  - Updated React Elements
+  - New virtual DOM
+  - Reconcile with current Fiber Tree(Reconcillation + Diffing ) and result to Updated Fiber Tree
+  - List of DOM Updates
+  -
+- Commit Phase
+  - React DOM - Updates DOM and browser start paint elements
+
+Diffing Algorithm
+
+- Diffing is comapring elements step-by-step between two rendersbased on their position in the tree
+
+- Situation
+  1. Same position, different Element
+  - If <div> is replaced with <Header> in JSX React assumes entire sub-tree is no longer valid.
+  - Old components are destroyed and removed from the DOM, including state
+  - Tree might be rebuilt if children stayed the same (state is reset)
+  2. Same Position, Same Element
+  - Element will be kept(as well as child elements), including state
+  - New prop/attribute are passed if they changed between renders
+  -
